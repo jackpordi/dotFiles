@@ -18,10 +18,10 @@ macos-option-as-alt = left
 # (Drag the window with option+click on its edge.)
 macos-titlebar-style = hidden
 
-# Instant fullscreen that uses the whole screen (no titlebar, no menu bar,
-# no black band beside the notch). The notch covers the middle of the top row;
-# use `padded-notch` instead to keep the window below it.
-macos-non-native-fullscreen = true
+# Native macOS fullscreen (own Space, ctrl+cmd+f / swipe between Spaces).
+# The non-native modes (true / padded-notch) skip the black band by the notch
+# but cover the current desktop instead of moving to a new Space.
+macos-non-native-fullscreen = false
 
 window-padding-x = 4
 window-padding-y = 2
