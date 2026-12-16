@@ -1,100 +1,60 @@
-require("toggleterm").setup {
-  size = function(term)
-    if term.direction == "horizontal" then
-      return 15
-    elseif term.direction == "vertical" then
-      return vim.o.columns * 0.4
-    end
-  end,
-  open_mapping = [[<C-|>]],
-  hide_numbers = true, -- hide the number column in toggleterm buffers
-  shade_terminals = true,
-  shading_factor = 1, -- the degree by which to darken to terminal colour, default: 1 for dark backgrounds, 3 for light
-  start_in_insert = true,
-  insert_mappings = true, -- whether or not the open mapping applies in insert mode
-  persist_size = true,
-  -- direction = 'vertical' | 'horizontal' | 'tab' | 'float',
-  direction = 'vertical',
-  close_on_exit = true, -- close the terminal window when the process exits
-  shell = vim.o.shell, -- change the default shell
-  -- This field is only relevant if direction is set to 'float'
-  float_opts = {
-    -- The border key is *almost* the same as 'nvim_open_win'
-    -- see :h nvim_open_win for details on borders however
-    -- the 'curved' border is a custom border type
-    -- not natively supported but implemented in this plugin.
-    -- border = 'single' | 'double' | 'shadow' | 'curved' | ... other options supported by win open
-    -- width = <value>,
-    -- height = <value>,
-    winblend = 3,
-    highlights = {
-      border = "Normal",
-      background = "Normal",
-    }
-  }
+local function float_term(cmd)
+  local term
+  return function()
+    term = term or require("toggleterm.terminal").Terminal:new({
+      cmd = cmd,
+      hidden = true,
+      direction = "float",
+      persist_mode = true,
+    })
+    term:toggle()
+  end
+end
+
+return {
+  {
+    "akinsho/toggleterm.nvim",
+    version = "*",
+    keys = {
+      { "<C-|>", desc = "Toggle terminal" },
+      { "<leader>z", float_term("lazygit"), desc = "Lazygit" },
+      { "<leader>ht", float_term("htop"), desc = "htop" },
+    },
+    opts = {
+      size = function(term)
+        if term.direction == "horizontal" then
+          return 15
+        elseif term.direction == "vertical" then
+          return math.floor(vim.o.columns * 0.4)
+        end
+      end,
+      open_mapping = [[<C-|>]],
+      hide_numbers = true,
+      shade_terminals = true,
+      shading_factor = 1,
+      start_in_insert = true,
+      insert_mappings = true,
+      persist_size = true,
+      direction = "vertical",
+      close_on_exit = true,
+      float_opts = {
+        winblend = 3,
+        highlights = { border = "Normal", background = "Normal" },
+      },
+    },
+    config = function(_, opts)
+      require("toggleterm").setup(opts)
+
+      -- <C-hjkl> moves out of terminal windows
+      vim.api.nvim_create_autocmd("TermOpen", {
+        pattern = "term://*",
+        callback = function(args)
+          for _, dir in ipairs({ "h", "j", "k", "l" }) do
+            vim.keymap.set("t", "<C-" .. dir .. ">", [[<C-\><C-n><C-w>]] .. dir, { buffer = args.buf })
+          end
+        end,
+      })
+      vim.api.nvim_create_autocmd("BufEnter", { pattern = "term://*", command = "startinsert" })
+    end,
+  },
 }
-function _G.set_terminal_keymaps()
-  local opts = {noremap = true}
-  -- vim.api.nvim_buf_set_keymap(0, 't', '<esc>', [[<C-\><C-n>]], opts)
-  -- vim.api.nvim_buf_set_keymap(0, 't', 'jk', [[<C-\><C-n>]], opts)
-  vim.api.nvim_buf_set_keymap(0, 't', '<C-h>', [[<C-\><C-n><C-W>h]], opts)
-  vim.api.nvim_buf_set_keymap(0, 't', '<C-j>', [[<C-\><C-n><C-W>j]], opts)
-  vim.api.nvim_buf_set_keymap(0, 't', '<C-k>', [[<C-\><C-n><C-W>k]], opts)
-  vim.api.nvim_buf_set_keymap(0, 't', '<C-l>', [[<C-\><C-n><C-W>l]], opts)
-end
-
--- if you only want these mappings for toggle term use term://*toggleterm#* instead
-vim.cmd('autocmd! TermOpen term://* lua set_terminal_keymaps()')
-
-local Terminal  = require('toggleterm.terminal').Terminal
-
-local lazygit = Terminal:new({
-  cmd = "lazygit",
-  hidden = true,
-  direction = "float",
-  persist_mode = true,
-})
-
-local htop = Terminal:new({
-  cmd = "htop",
-  hidden = true,
-  direction = "float",
-  persist_mode = true,
-})
-
-function _lazygit_toggle()
-  lazygit:toggle()
-end
-
-function _htop_toggle()
-  htop:toggle()
-end
-
-vim.api.nvim_set_keymap("n", "<leader>z", "<cmd>lua _lazygit_toggle()<CR>", {
-  noremap = true,
-  silent = true,
-})
-
-vim.api.nvim_set_keymap("n", "<leader>ht", "<cmd>lua _htop_toggle()<CR>", {
-  noremap = true,
-  silent = true,
-})
-
-vim.cmd [[
-  autocmd BufEnter term://* startinsert
-  autocmd BufLeave term://* stopinsert
-]]
-
-vim.api.nvim_create_user_command('Vterm',function()
-  vim.cmd [[
-    vsplit
-    term
-  ]]
-end,{})
-
-vim.api.nvim_create_user_command('Sterm',function()
-  vim.cmd [[
-    split
-    term
-  ]]
-end,{})

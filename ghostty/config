@@ -1,0 +1,24 @@
+# Ghostty config — ported from alacritty/alacritty.toml
+# Docs: https://ghostty.org/docs/config  (`ghostty +show-config --default --docs`)
+
+# Theme / font (same as the old Alacritty setup)
+theme = Dracula
+font-family = Cousine Nerd Font Mono
+font-size = 12
+
+# Left Option acts as Alt/Meta, so tmux's M-1..M-9 window switching and
+# fzf's Alt-C (cd widget) work. Right Option still types special characters.
+macos-option-as-alt = left
+
+# tmux draws its own tabs/splits, so keep the window chrome minimal
+macos-titlebar-style = tabs
+window-padding-x = 4
+window-padding-y = 2
+window-padding-balance = true
+
+# Misc
+copy-on-select = clipboard
+mouse-hide-while-typing = true
+confirm-close-surface = false
+shell-integration-features = no-cursor,sudo,title
+cursor-style = block
