@@ -14,11 +14,21 @@ window-colorspace = display-p3
 # fzf's Alt-C (cd widget) work. Right Option still types special characters.
 macos-option-as-alt = left
 
-# tmux draws its own tabs/splits, so keep the window chrome minimal
-macos-titlebar-style = tabs
+# tmux draws its own tabs/splits, so no Ghostty titlebar/tab bar at all.
+# (Drag the window with option+click on its edge.)
+macos-titlebar-style = hidden
+
+# Instant fullscreen that uses the whole screen (no titlebar, no menu bar,
+# no black band beside the notch). The notch covers the middle of the top row;
+# use `padded-notch` instead to keep the window below it.
+macos-non-native-fullscreen = true
+
 window-padding-x = 4
 window-padding-y = 2
 window-padding-balance = true
+# Fill leftover space around the grid with the nearest cell's color (e.g. the
+# tmux status bar), so it doesn't read as an empty border
+window-padding-color = extend
 
 # Misc
 copy-on-select = clipboard
