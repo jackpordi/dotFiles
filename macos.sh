@@ -9,6 +9,9 @@ defaults write -g InitialKeyRepeat -int 15 # delay until repeat (15 = 225ms)
 defaults write -g KeyRepeat -int 2         # repeat rate (2 = 30ms)
 # Hold a key to repeat it instead of showing the accent picker (vim hjkl)
 defaults write -g ApplePressAndHoldEnabled -bool false
+# The prefs above are only read at login; push the same values (in ns) to the
+# live HID event system so they apply immediately.
+hidutil property --set '{"HIDKeyRepeat":30000000,"HIDInitialKeyRepeat":225000000}' >/dev/null
 
 # --- Text input ------------------------------------------------------------------
 defaults write -g NSAutomaticCapitalizationEnabled -bool true
