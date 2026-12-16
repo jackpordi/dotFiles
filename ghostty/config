@@ -6,6 +6,10 @@ theme = Dracula
 font-family = Cousine Nerd Font Mono
 font-size = 12
 
+# Interpret theme colors as Display P3 (like Alacritty/iTerm effectively do on
+# Mac displays). The default, srgb, is color-accurate but looks muted by comparison.
+window-colorspace = display-p3
+
 # Left Option acts as Alt/Meta, so tmux's M-1..M-9 window switching and
 # fzf's Alt-C (cd widget) work. Right Option still types special characters.
 macos-option-as-alt = left
