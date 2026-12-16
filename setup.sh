@@ -64,4 +64,4 @@ fi
 # Treesitter parsers and Mason LSP servers then install on first launch.
 nvim --headless "+Lazy! restore" +qa
 
-echo "Done."
+echo "Done. Run ./macos.sh for keyboard/trackpad preferences."

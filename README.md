@@ -20,5 +20,7 @@ plugins, Node LTS (via fnm) and the stable Rust toolchain, then symlinks:
 Existing files are moved to `*.bak`. Machine-specific shell config goes in
 `~/.zshrc.local` (not tracked).
 
+`macos.sh` applies keyboard (key repeat, Ctrl<->fn swap) and trackpad preferences.
+
 Neovim installs treesitter parsers and Mason LSP servers on first launch
 (Node must be on `PATH` for the npm-based servers).
