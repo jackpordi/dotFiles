@@ -1,15 +1,20 @@
-local ntree = require("nvim-tree")
-
-ntree.setup {
-  view = {
-    side = "right",
-    width = 60,
+return {
+  {
+    "nvim-tree/nvim-tree.lua",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    keys = {
+      { "<leader>nt", function() require("nvim-tree.api").tree.toggle({ find_file = false, focus = true }) end,
+        desc = "Toggle file tree" },
+      { "<leader>ff", function() require("nvim-tree.api").tree.toggle({ find_file = true, focus = true }) end,
+        desc = "Reveal file in tree" },
+    },
+    init = function()
+      -- Disable netrw so nvim-tree can handle `nvim <dir>`
+      vim.g.loaded_netrw = 1
+      vim.g.loaded_netrwPlugin = 1
+    end,
+    opts = {
+      view = { side = "right", width = 60 },
+    },
   },
-  -- remove_keymaps = { "s" },
 }
-local remap = require("../remap")
-
-local ntree_api = require("nvim-tree.api");
-
-remap.lua("n", "<Leader>nt", function() ntree_api.tree.toggle(false, false) end)
-remap.lua("n", "<Leader>ff", function() ntree_api.tree.toggle(true, false) end)
