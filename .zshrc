@@ -79,5 +79,8 @@ if command -v pyenv >/dev/null; then
   eval "$(pyenv init - zsh)"
 fi
 
+# Pulumi (installed via get.pulumi.com, not brew)
+[[ -d "$HOME/.pulumi/bin" ]] && export PATH="$PATH:$HOME/.pulumi/bin"
+
 # Machine-specific config that shouldn't live in the repo
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
